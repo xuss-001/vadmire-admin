@@ -28,12 +28,20 @@ const clickBreadCrumbItem = (key: string) => {
   <div class="h-full flex items-center">
     <NBreadcrumb>
       <NBreadcrumbItem v-for="item in transformMenuList" :key="item.key">
-        <NDropdown :options="item.children" @select="clickBreadCrumbItem">
+        <NDropdown
+          v-if="item.children && item.children.length > 0"
+          :options="item.children"
+          @select="clickBreadCrumbItem"
+        >
           <div class="flex items-center space-x-1">
             <RenderIconify :icon="item.iconLabel" />
             <span>{{ item.label }}</span>
           </div>
         </NDropdown>
+        <div v-else class="flex items-center space-x-1">
+          <RenderIconify :icon="item.iconLabel" />
+          <span>{{ item.label }}</span>
+        </div>
       </NBreadcrumbItem>
     </NBreadcrumb>
   </div>

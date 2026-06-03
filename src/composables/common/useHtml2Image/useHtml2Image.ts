@@ -3,7 +3,7 @@ import { domToPng } from 'modern-screenshot';
 
 export const useHtml2Image = async (element: Element, name: string) => {
   const width = element.scrollWidth;
-  const height = element.scrollWidth;
+  const height = element.scrollHeight;
   const imageUrl = await domToPng(element, {
     width,
     height,

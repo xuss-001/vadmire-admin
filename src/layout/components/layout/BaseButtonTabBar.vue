@@ -69,6 +69,6 @@ const deleteTabMenu = (key: string) => {
 
   <icon-material-symbols:keyboard-double-arrow-right-rounded
     class="text-base cursor-pointer"
-    @click="swiper.$el.swiper.slideNext()"
+    @click="swiper.$el?.swiper?.slideNext()"
   />
 </template>

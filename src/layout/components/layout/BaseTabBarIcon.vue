@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { IS_RELOAD_CONTENT } from '~/common';
 
-const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT);
-const { setLoading: setGlobalLoading } = inject('loading') as { setLoading: (value: boolean) => void };
+const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT, ref(false));
+const { setLoading: setGlobalLoading } = inject('loading', { setLoading: () => {} });
 
 const route = useRoute();
 const router = useRouter();
@@ -38,9 +38,9 @@ type TabBarSettingKey = 'RELOAD' | 'RELOAD_SYSTEM' | 'CLOSE_CURRENT_TABMENU' | '
 const clickTabBarSetting = (key: TabBarSettingKey) => {
   const routerName = route.name as string;
   if (key === 'RELOAD') {
-    isReloadContent!.value = true;
+    isReloadContent.value = true;
     setTimeout(() => {
-      isReloadContent!.value = false;
+      isReloadContent.value = false;
     }, 1000);
   } else if (key === 'RELOAD_SYSTEM') {
     setGlobalLoading(true);
