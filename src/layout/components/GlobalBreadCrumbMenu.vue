@@ -29,7 +29,7 @@ const clickBreadCrumbItem = (key: string) => {
     <NBreadcrumb>
       <NBreadcrumbItem v-for="item in transformMenuList" :key="item.key">
         <NDropdown
-          :options="item.children && item.children.length ? item.children : []"
+          :options="item.children || []"
           :disabled="!item.children || !item.children.length"
           @select="clickBreadCrumbItem"
         >
