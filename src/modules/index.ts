@@ -5,7 +5,7 @@ import { useI18n } from './i18n';
 import { useClipboard } from './clipboard';
 import { useAppProvide } from './provide';
 
-export default async (app: App) => {
+export default (app: App) => {
   useVueRouter(app);
   usePinia(app);
   useI18n(app);

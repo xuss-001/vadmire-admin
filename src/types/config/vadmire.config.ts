@@ -3,6 +3,8 @@ export type LayoutMode = 'TOP_MENU' | 'SIDER_MENU' | 'SIDER_MIX_MENU';
 export type HandleRouteForm = 'WEB' | 'SERVER';
 export type Locales = 'zh_CN' | 'en_US' | 'ko_KR';
 
+export type PageTransition = 'fade' | 'fade-slide' | 'fade-bottom' | 'fade-top' | 'fade-scale' | 'zoom-fade' | 'zoom-out';
+
 export interface VAdmireConfig {
   name: string;
   themeMode: ThemeMode;
@@ -15,7 +17,7 @@ export interface VAdmireConfig {
   siderWidth: number;
   tabBarHeight: number;
   isCollapsedSiderWidth: number;
-  pageTransition: string;
+  pageTransition: PageTransition;
   fixedTabBar: boolean;
   isVisibleTabBar: boolean;
   isVisibleFooter: boolean;

@@ -4,6 +4,8 @@ import { MockMethod } from 'vite-plugin-mock';
 
 const random = Mock.Random;
 
+const TOTAL_COUNT = 86;
+
 const generateBaseTableData = (page: number, size: number) => {
   const baseTableList = [];
   for (let i = 0; i < size; i++) {
@@ -26,7 +28,7 @@ function getBaseTableData(page: number, size: number) {
     statusCode: 200,
     statusText: '获取基础表格数据成功!',
     data: {
-      total: 20,
+      total: TOTAL_COUNT,
       list: generateBaseTableData(page, size),
     },
   };

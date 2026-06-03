@@ -37,7 +37,6 @@ const dragStart = () => {
 };
 const dragEnd = () => {
   drag.value = false;
-  console.log('New draggableList->>>', draggableList.value);
 };
 </script>
 
