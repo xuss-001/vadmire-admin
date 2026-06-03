@@ -46,7 +46,7 @@ const deleteTabMenu = (key: string) => {
 <template>
   <icon-material-symbols:keyboard-double-arrow-left-rounded
     class="text-base cursor-pointer"
-    @click="swiper.$el?.swiper.slidePrev()"
+    @click="swiper.$el?.swiper?.slidePrev()"
   />
 
   <Swiper ref="swiper" slides-per-view="auto" class="w-[10vw] flex-1 h-full flex items-center space-x-2 mx-2">

@@ -2,7 +2,9 @@
 import { IS_RELOAD_CONTENT } from '~/common';
 
 const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT, ref(false));
-const { setLoading: setGlobalLoading } = inject('loading', { setLoading: () => {} });
+const { setLoading: setGlobalLoading } = inject<{ setLoading: (value: boolean) => void }>('loading', {
+  setLoading: (_value: boolean) => {},
+});
 
 const route = useRoute();
 const router = useRouter();

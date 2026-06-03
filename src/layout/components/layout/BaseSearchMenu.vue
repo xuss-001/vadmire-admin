@@ -60,7 +60,10 @@ watch(
 );
 
 const inputKeyword = useDebounce(() => {
-  if (!fuse) return;
+  if (!fuse) {
+    searchMenuList.value = [];
+    return;
+  }
   // remove all Spaces in the string
   searchKeyWord.value = searchKeyWord.value.replace(/\s*/g, '');
   const searchResult = fuse.search(searchKeyWord.value);

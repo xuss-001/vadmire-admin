@@ -29,8 +29,8 @@ const clickBreadCrumbItem = (key: string) => {
     <NBreadcrumb>
       <NBreadcrumbItem v-for="item in transformMenuList" :key="item.key">
         <NDropdown
-          v-if="item.children && item.children.length > 0"
-          :options="item.children"
+          :options="item.children && item.children.length ? item.children : []"
+          :disabled="!item.children || !item.children.length"
           @select="clickBreadCrumbItem"
         >
           <div class="flex items-center space-x-1">
@@ -38,10 +38,6 @@ const clickBreadCrumbItem = (key: string) => {
             <span>{{ item.label }}</span>
           </div>
         </NDropdown>
-        <div v-else class="flex items-center space-x-1">
-          <RenderIconify :icon="item.iconLabel" />
-          <span>{{ item.label }}</span>
-        </div>
       </NBreadcrumbItem>
     </NBreadcrumb>
   </div>
