@@ -1,11 +1,19 @@
 <script setup lang="ts">
-import { IS_RELOAD_CONTENT, RELOAD_CONTENT } from '~/common';
+import { IS_RELOAD_CONTENT, RELOAD_CONTENT, KEEP_ALIVE_MAX } from '~/common';
 import GlobalTabBar from '~/layout/components/GlobalTabBar.vue';
 
 const vadmireConfigStore = useVAdmireConfigStore();
+const routeMenuStore = useRouteMenuStore();
 
 const isReloadContent = ref<boolean>(false);
 const routeVersionMap = ref<Record<string, number>>({});
+
+watch(
+  () => routeMenuStore.isMountedRoute,
+  (mounted) => {
+    if (!mounted) routeVersionMap.value = {};
+  },
+);
 
 // Duration for the reload transition overlay.
 // Must be long enough for KeepAlive to fully deactivate the old component
@@ -38,7 +46,7 @@ provide(RELOAD_CONTENT, reloadContent);
   <div v-if="!isReloadContent">
     <RouterView v-slot="{ Component, route }">
       <Transition :name="vadmireConfigStore.pageTransition" mode="out-in" appear>
-        <KeepAlive v-if="(route.meta.cache ?? true) || route.meta.cache" :max="30">
+        <KeepAlive v-if="(route.meta.cache ?? true) || route.meta.cache" :max="KEEP_ALIVE_MAX">
           <Component
             :is="Component"
             :key="route.path + '-' + (routeVersionMap[route.path] || 0)"

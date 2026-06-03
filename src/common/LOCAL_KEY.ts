@@ -33,3 +33,6 @@ export const RELOAD_CONTENT = 'RELOAD_CONTENT';
 
 // driver.js plugin config key
 export const DRIVER_CONFIG_KEY = 'IS_DRIVER_CONFIG';
+
+// max number of component instances KeepAlive will cache
+export const KEEP_ALIVE_MAX = 30;
