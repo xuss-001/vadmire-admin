@@ -16,10 +16,7 @@ const initChart = () => {
   if (chartRef.value) {
     chartInstance.value = echarts.init(chartRef.value, themeMode.value);
 
-    const chartOptions = props.options;
-    // modify chart background color to be transparent
-    // default background color in the dark mode is not match system background color
-    chartOptions.backgroundColor = 'transparent';
+    const chartOptions = { ...props.options, backgroundColor: 'transparent' };
 
     chartInstance.value.setOption(chartOptions);
   }
@@ -41,6 +38,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  chartInstance.value?.dispose();
   window.removeEventListener('resize', resizeChart);
 });
 </script>

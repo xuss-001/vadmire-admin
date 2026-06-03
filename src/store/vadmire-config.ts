@@ -3,7 +3,7 @@ import { GlobalThemeOverrides } from 'naive-ui';
 import { useGetLocalKey, useRemoveLocalKey, useSetLocalKey } from '@flypeng/tool/browser';
 import { getDifSceneColor } from '~/utils';
 import { defaultVAdmireConfig, sceneColorMap } from '~/vadmire.config';
-import { AUTH_TOKEN, THEME_MODE_KEY, LOCAL_SYSTEM_KEY, DRIVER_CONFIG_KEY } from '~/common';
+import { AUTH_TOKEN, THEME_MODE_KEY, LOCAL_SYSTEM_KEY, DRIVER_CONFIG_KEY, TAB_MENU_KEY } from '~/common';
 import { VAdmireConfig } from '~/types';
 
 const localVAdmireConfig = { ...defaultVAdmireConfig(), ...JSON.parse(useGetLocalKey(LOCAL_SYSTEM_KEY) || '{}') };
@@ -70,6 +70,8 @@ export const useVAdmireConfigStore = defineStore('vadmireConfigStore', {
       routeMenuStore.vadmireMenu = [];
       routeMenuStore.vrouterAsyncRoutes = [];
       routeMenuStore.breadCrumbMenus = [];
+      routeMenuStore.tabMenuKeys = [];
+      useRemoveLocalKey(TAB_MENU_KEY);
       const defaultConfig = defaultVAdmireConfig();
       this.$state = defaultConfig;
       useSetLocalKey(LOCAL_SYSTEM_KEY, JSON.stringify(defaultConfig));
