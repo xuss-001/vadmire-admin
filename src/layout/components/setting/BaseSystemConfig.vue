@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { PAGE_TRANSITIONS } from '~/types';
+import { PAGE_TRANSITIONS } from '~/vadmire.config';
 
 const {
   fixedTabBar,
