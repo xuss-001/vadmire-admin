@@ -1,0 +1,52 @@
+{
+  "route": {
+    "about": "About",
+    "commonPage": "Common Page",
+    "commonNotFound": "Not Found",
+    "commonServerError": "Server Error",
+    "commonFeature": "Common Feature",
+    "commonIconifyIcon": "Iconify Icon",
+    "commonPermission": "Permission Control",
+    "commonWangEditor": "Rich Text Editor",
+    "commonMarkdown": "Markdown Editor",
+    "commonEcharts": "Echarts Chart",
+    "commonXGPlayer": "Watermelon Player",
+    "commonTable": "Basic Table",
+    "commonImagePreview": "Image Preview",
+    "commonClipboard": "Clipboard",
+    "commonDraggable": "Draggable",
+    "commonHtml2Image": "Html2Image",
+    "commonGuide": "Introductory Page",
+    "commonDocs": "Docs",
+    "commonMultilevelMenu": "Multilevel Menu",
+    "commonAuthorityManagement": "Authority Management",
+    "commonSuperAdministrator": "Super Administrator",
+    "commonGeneralAdministrator": "General Administrator",
+    "commonButtonPermissionManagement": "Button Permission Management",
+    "commonLogicFlow": "LogicFlow",
+    "commonWatermark": "Watermark",
+    "commonNaiveUIComponent": "Commo Components"
+  },
+  "setting": {
+    "systemSetting": "System Setting",
+    "systemName": "System Name",
+    "darkMode": "Dark Mode",
+    "layoutMode": "Layout Mode",
+    "systemPrimaryColor": "System Primary Color",
+    "systemConfig": "System Config",
+    "fixedTabBar": "Fixed TabBar",
+    "showTabBar": "Show TabBar",
+    "showFooter": "Show Footer",
+    "tabBarHeight": "TabBar Height",
+    "headerHeight": "Header Height",
+    "siderWidth": "Sider Width",
+    "footerHeight": "Footer Height",
+    "transitionSwitch": "Transition Switch",
+    "copySystemConfig": "Copy System Config",
+    "resetSystemConfig": "Reset System Config",
+    "openDeployReload": "Enable deploy refresh"
+  },
+  "header": {
+    "searchPlaceholder": "Search for keywords"
+  }
+}

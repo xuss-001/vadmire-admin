@@ -1,0 +1,32 @@
+.n-button {
+  background-color: var(--n-color);
+}
+
+#nprogress .bar {
+  background: var(--primaryColor);
+}
+
+#nprogress .spinner-icon {
+  border-top-color: var(--primaryColor);
+  border-left-color: var(--primaryColor);
+}
+
+html.dark #driver-highlighted-element-stage {
+  background: #000 !important;
+}
+
+div.PhotoSlider__Wrapper .PhotoSlider__BannerWrap {
+  top: initial;
+  bottom: 0;
+  left: initial;
+}
+
+div.PhotoSlider__Wrapper .PhotoSlider__BannerWrap .PhotoSlider__BannerRight {
+  flex: 1;
+}
+
+div.PhotoSlider__Wrapper .PhotoSlider__FooterWrap {
+  top: 0;
+  bottom: initial;
+  left: initial;
+}

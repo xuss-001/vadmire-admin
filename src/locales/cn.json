@@ -1,0 +1,52 @@
+{
+  "route": {
+    "about": "关于",
+    "commonPage": "常用页面",
+    "commonNotFound": "缺省页",
+    "commonServerError": "错误页",
+    "commonFeature": "常用功能",
+    "commonIconifyIcon": "Iconify 图标",
+    "commonPermission": "权限控制",
+    "commonWangEditor": "富文本编辑器",
+    "commonMarkdown": "Markdown 编辑器",
+    "commonEcharts": "Echarts 图表",
+    "commonXGPlayer": "西瓜播放器",
+    "commonTable": "基础表格",
+    "commonImagePreview": "图片预览",
+    "commonDraggable": "拖拽组件",
+    "commonHtml2Image": "网页截图",
+    "commonGuide": "引导页",
+    "commonClipboard": "剪贴板",
+    "commonDocs": "文档",
+    "commonMultilevelMenu": "多级菜单",
+    "commonAuthorityManagement": "权限管理",
+    "commonSuperAdministrator": "超级管理员",
+    "commonGeneralAdministrator": "普通管理员",
+    "commonButtonPermissionManagement": "按钮权限管理",
+    "commonLogicFlow": "流程图",
+    "commonWatermark": "水印",
+    "commonNaiveUIComponent": "常见组件"
+  },
+  "setting": {
+    "systemSetting": "系统设置",
+    "systemName": "系统名称",
+    "darkMode": "暗黑模式",
+    "layoutMode": "布局模式",
+    "systemPrimaryColor": "系统主题色",
+    "systemConfig": "系统配置",
+    "fixedTabBar": "固定标签栏",
+    "showTabBar": "显示标签栏",
+    "showFooter": "显示底部栏",
+    "tabBarHeight": "标签栏高度",
+    "headerHeight": "顶部栏高度",
+    "siderWidth": "侧边栏宽度",
+    "footerHeight": "底部栏高度",
+    "transitionSwitch": "过渡切换",
+    "copySystemConfig": "拷贝系统配置",
+    "resetSystemConfig": "重置系统配置",
+    "openDeployReload": "开启部署刷新"
+  },
+  "header": {
+    "searchPlaceholder": "搜索关键字"
+  }
+}
