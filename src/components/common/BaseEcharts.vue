@@ -14,6 +14,10 @@ const themeMode = computed(() => (isDark.value ? 'dark' : 'light'));
 // init chart
 const initChart = () => {
   if (chartRef.value) {
+    const existInstance = echarts.getInstanceByDom(chartRef.value);
+    if (existInstance) {
+      existInstance.dispose();
+    }
     chartInstance.value = echarts.init(chartRef.value, themeMode.value);
 
     const chartOptions = { ...props.options, backgroundColor: 'transparent' };

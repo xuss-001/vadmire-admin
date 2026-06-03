@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { VAdmireMenuOption } from 'naive-ui';
 import { RouteRecordRaw, VAdmireRoute } from 'vue-router';
-import { useGetLocalKey, useSetLocalKey } from '@flypeng/tool/browser';
+import { useGetLocalKey, useRemoveLocalKey, useSetLocalKey } from '@flypeng/tool/browser';
 
 import { SystemAccountInfo } from '~/requests';
 import { TAB_MENU_KEY } from '~/common';
@@ -103,6 +103,11 @@ export const useRouteMenuStore = defineStore('routeMenuStore', {
         this.tabMenuKeys = [this.tabMenuKeys[existKeyIndex]];
         useSetLocalKey(TAB_MENU_KEY, JSON.stringify(this.tabMenuKeys));
       }
+    },
+    // clear all tab menu keys
+    clearTabMenuKeys() {
+      this.tabMenuKeys = [];
+      useRemoveLocalKey(TAB_MENU_KEY);
     },
   },
 });
