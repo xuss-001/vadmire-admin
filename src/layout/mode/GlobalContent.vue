@@ -5,15 +5,15 @@ import GlobalTabBar from '~/layout/components/GlobalTabBar.vue';
 const vadmireConfigStore = useVAdmireConfigStore();
 
 const isReloadContent = ref<boolean>(false);
-const excludeCacheKeys = ref<Set<string>>(new Set());
+const cacheVersion = ref(0);
 
-const reloadContent = async (routeName: string) => {
+const reloadContent = async () => {
+  cacheVersion.value++;
   isReloadContent.value = true;
-  excludeCacheKeys.value.add(routeName);
   await nextTick();
-  isReloadContent.value = false;
-  await nextTick();
-  excludeCacheKeys.value.delete(routeName);
+  setTimeout(() => {
+    isReloadContent.value = false;
+  }, 300);
 };
 
 provide(IS_RELOAD_CONTENT, isReloadContent);
@@ -25,13 +25,13 @@ provide(RELOAD_CONTENT, reloadContent);
     v-if="vadmireConfigStore.isVisibleTabBar"
     :class="[vadmireConfigStore.fixedTabBar ? 'sticky z-10 top-0 bg-vPageBgColor dark:bg-vPageBgDarkColor' : 'static']"
   />
-  <div v-if="!isReloadContent">
+  <div v-if="!isReloadContent" :key="cacheVersion">
     <RouterView v-slot="{ Component, route }">
       <Transition :name="vadmireConfigStore.pageTransition" mode="out-in" appear>
-        <KeepAlive v-if="(route.meta.cache ?? true) || route.meta.cache" :exclude="excludeCacheKeys">
-          <Component :is="Component" :key="route.name as string" class="p-2" />
+        <KeepAlive v-if="(route.meta.cache ?? true) || route.meta.cache">
+          <Component :is="Component" :key="route.path" class="p-2" />
         </KeepAlive>
-        <component :is="Component" v-else :key="route.name as string" class="p-2" />
+        <component :is="Component" v-else :key="route.path" class="p-2" />
       </Transition>
     </RouterView>
   </div>

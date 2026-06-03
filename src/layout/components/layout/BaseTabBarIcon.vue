@@ -2,7 +2,7 @@
 import { IS_RELOAD_CONTENT, RELOAD_CONTENT } from '~/common';
 
 const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT, ref(false));
-const reloadContent = inject<(routeName: string) => Promise<void>>(RELOAD_CONTENT, async () => {});
+const reloadContent = inject<() => void>(RELOAD_CONTENT, () => {});
 const loading = inject('loading', {
   setLoading: () => {},
 });
@@ -42,7 +42,7 @@ type TabBarSettingKey = 'RELOAD' | 'RELOAD_SYSTEM' | 'CLOSE_CURRENT_TABMENU' | '
 const clickTabBarSetting = (key: TabBarSettingKey) => {
   const routerName = route.name as string;
   if (key === 'RELOAD') {
-    reloadContent(routerName);
+    reloadContent();
   } else if (key === 'RELOAD_SYSTEM') {
     setGlobalLoading(true);
     setTimeout(() => {
