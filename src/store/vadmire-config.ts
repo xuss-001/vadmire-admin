@@ -56,21 +56,7 @@ export const useVAdmireConfigStore = defineStore('vadmireConfigStore', {
     // exit system logic
     async handleExitSystem() {
       const routeMenuStore = useRouteMenuStore();
-      routeMenuStore.isMountedRoute = false;
-      routeMenuStore.isMountedNotFoundRoute = false;
-      routeMenuStore.account = {
-        id: '',
-        username: '',
-        nickname: '',
-        birthday: '',
-        roles: [],
-        permissions: [],
-      };
-      routeMenuStore.vadmireAsyncRoutes = [];
-      routeMenuStore.vadmireMenu = [];
-      routeMenuStore.vrouterAsyncRoutes = [];
-      routeMenuStore.breadCrumbMenus = [];
-      routeMenuStore.clearTabMenuKeys();
+      routeMenuStore.resetState();
       const defaultConfig = defaultVAdmireConfig();
       this.$state = defaultConfig;
       useSetLocalKey(LOCAL_SYSTEM_KEY, JSON.stringify(defaultConfig));

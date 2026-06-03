@@ -109,5 +109,10 @@ export const useRouteMenuStore = defineStore('routeMenuStore', {
       this.tabMenuKeys = [];
       useRemoveLocalKey(TAB_MENU_KEY);
     },
+    // reset all state to initial values
+    resetState() {
+      useRemoveLocalKey(TAB_MENU_KEY);
+      this.$reset();
+    },
   },
 });
