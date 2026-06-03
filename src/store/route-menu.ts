@@ -111,7 +111,7 @@ export const useRouteMenuStore = defineStore('routeMenuStore', {
     },
     // reset all state to initial values
     resetState() {
-      useRemoveLocalKey(TAB_MENU_KEY);
+      this.clearTabMenuKeys();
       this.$reset();
     },
   },
