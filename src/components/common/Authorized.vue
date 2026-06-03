@@ -1,11 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { AuthorizedProps } from '~/types';
+import { hasAllPermissions } from '~/utils';
 
 defineOptions({ name: 'Authorize' });
 const props = defineProps<AuthorizedProps>();
 
-const permission = toRef(props, 'permission');
-const { isHavePermission } = usePermission(permission.value);
+const routeMenuStore = useRouteMenuStore();
+const { account } = storeToRefs(routeMenuStore);
+
+const isHavePermission = computed(() => {
+  return hasAllPermissions(account.value.permissions, props.permission);
+});
 </script>
 
 <template>

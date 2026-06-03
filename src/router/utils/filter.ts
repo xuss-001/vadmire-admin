@@ -1,4 +1,5 @@
 import { VAdmireRoute } from 'vue-router';
+import { hasAnyPermission } from '~/utils';
 
 const filter = (routes: VAdmireRoute[], permissions: string[]) => {
   const newRoutes: VAdmireRoute[] = [];
@@ -11,25 +12,8 @@ const filter = (routes: VAdmireRoute[], permissions: string[]) => {
      * (* 代表任何权限， 一般第一个代表系统，第二个代表系统模块，第三个代表具体的模块业务)
      * 例如：sys:user:update： 解读为用户模块更新权限）
      */
-    let isHavePermission = false;
     const routePermissions = route.meta?.permissions || [];
-    if (routePermissions.length === 0) isHavePermission = true;
-    else {
-      isHavePermission = routePermissions.some((item) => {
-        const routePermissonList = item.split(':');
-        return permissions.some((userPermission) => {
-          const userPermissionList = userPermission.split(':');
-          if (
-            routePermissonList[0] === userPermissionList[0] &&
-            routePermissonList[1] === userPermissionList[1] &&
-            routePermissonList[2] === userPermissionList[2]
-          )
-            return true;
-          return false;
-        });
-      });
-    }
-    // 判断路由是否有权限，有则添加
+    const isHavePermission = routePermissions.length === 0 || hasAnyPermission(permissions, routePermissions);
     if (isHavePermission) {
       newRoutes.push(route);
     }

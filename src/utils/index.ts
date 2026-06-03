@@ -3,3 +3,4 @@ export * from './echarts';
 export * from './i18n';
 export * from './dayjs';
 export * from './reload';
+export * from './permission';
