@@ -1,8 +1,12 @@
 <script setup lang="ts">
-import { IS_RELOAD_CONTENT } from '~/common';
+import { IS_RELOAD_CONTENT, RELOAD_CONTENT } from '~/common';
 
-const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT);
-const { setLoading: setGlobalLoading } = inject('loading') as { setLoading: (value: boolean) => void };
+const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT, ref(false));
+const reloadContent = inject<(routeName: string) => Promise<void>>(RELOAD_CONTENT, async () => {});
+const loading = inject('loading', {
+  setLoading: () => {},
+});
+const { setLoading: setGlobalLoading } = loading;
 
 const route = useRoute();
 const router = useRouter();
@@ -10,7 +14,7 @@ const routeMenuStore = useRouteMenuStore();
 const { tabMenuKeys, vadmireTabMenu } = storeToRefs(routeMenuStore);
 
 const isDisabled = computed(() => {
-  if (routeMenuStore.tabMenuKeys.length <= 1) return true;
+  if (vadmireTabMenu.value.length <= 1) return true;
   return false;
 });
 const tabBarSettingOption = computed(() => [
@@ -38,10 +42,7 @@ type TabBarSettingKey = 'RELOAD' | 'RELOAD_SYSTEM' | 'CLOSE_CURRENT_TABMENU' | '
 const clickTabBarSetting = (key: TabBarSettingKey) => {
   const routerName = route.name as string;
   if (key === 'RELOAD') {
-    isReloadContent!.value = true;
-    setTimeout(() => {
-      isReloadContent!.value = false;
-    }, 1000);
+    reloadContent(routerName);
   } else if (key === 'RELOAD_SYSTEM') {
     setGlobalLoading(true);
     setTimeout(() => {
@@ -50,9 +51,9 @@ const clickTabBarSetting = (key: TabBarSettingKey) => {
   } else if (key === 'CLOSE_CURRENT_TABMENU') {
     // click to delete tab menu
     // don't remove tab menu if tab menus have only one
-    if (tabMenuKeys.value.length === 1) return;
+    if (vadmireTabMenu.value.length === 1) return;
     // remove tab menu is current active menu and should do that navigator other route
-    const deleteIndex = tabMenuKeys.value.indexOf(routerName);
+    const deleteIndex = vadmireTabMenu.value.findIndex((menu) => menu.key === routerName);
     const navigatorIndex = deleteIndex === 0 ? 1 : deleteIndex - 1;
     const navigatorMenu = vadmireTabMenu.value[navigatorIndex];
     router.push({ name: navigatorMenu.key as string });

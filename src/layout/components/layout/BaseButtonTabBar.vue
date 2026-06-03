@@ -31,10 +31,10 @@ const clickTabMenu = (key: string) => {
 // click to delete tab menu
 const deleteTabMenu = (key: string) => {
   // don't remove tab menu if tab menus have only one
-  if (tabMenuKeys.value.length === 1) return;
+  if (vadmireTabMenu.value.length === 1) return;
   // remove tab menu is current active menu and should do that navigator other route
   if (key === route.name) {
-    const deleteIndex = tabMenuKeys.value.indexOf(key);
+    const deleteIndex = vadmireTabMenu.value.findIndex((menu) => menu.key === key);
     const navigatorIndex = deleteIndex === 0 ? 1 : deleteIndex - 1;
     const navigatorMenu = vadmireTabMenu.value[navigatorIndex];
     router.push({ name: navigatorMenu.key as string });

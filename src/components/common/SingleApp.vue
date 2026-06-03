@@ -8,7 +8,12 @@ defineOptions({ name: 'SingleApp' });
 
 const { naiveThemeOverrides, themeMode, defaultLocales } = storeToRefs(useVAdmireConfigStore());
 
-const { isLoading, loadingText } = inject('loading') as { isLoading: boolean; loadingText: string };
+const loading = inject('loading', {
+  isLoading: ref(false),
+  loadingText: '加载中...',
+  setLoading: () => {},
+});
+const { isLoading, loadingText } = loading;
 
 // Naive UI Language Config
 const naiveUILocale = computed(() => {

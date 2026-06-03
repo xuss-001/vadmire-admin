@@ -71,7 +71,12 @@ export default async (
         try {
           await routeGenerateMenuProcess(routeInstance, routeMenuStore);
           routeMenuStore.isMountedRoute = true;
+          if (!routeMenuStore.isMountedNotFoundRoute) {
+            mountRoute(transform(MATCH_404_ROUTES), routeInstance);
+            routeMenuStore.isMountedNotFoundRoute = true;
+          }
           next({ path: to.fullPath, replace: true });
+          return;
         } catch {
           sessionStorage.removeItem(AUTH_TOKEN);
           next({ name: LOGIN_ROUTE_NAME });
@@ -83,7 +88,12 @@ export default async (
         try {
           await routeGenerateMenuProcess(routeInstance, routeMenuStore);
           routeMenuStore.isMountedRoute = true;
+          if (!routeMenuStore.isMountedNotFoundRoute) {
+            mountRoute(transform(MATCH_404_ROUTES), routeInstance);
+            routeMenuStore.isMountedNotFoundRoute = true;
+          }
           next({ path: to.fullPath, replace: true });
+          return;
         } catch {
           sessionStorage.removeItem(AUTH_TOKEN);
           next({ name: LOGIN_ROUTE_NAME });
@@ -92,6 +102,7 @@ export default async (
       }
     } else if (to.name === LOGIN_ROUTE_NAME) {
       next({ name: SYSTEM_HOME_ROUTE_NAME });
+      return;
     }
 
     if (!routeMenuStore.isMountedNotFoundRoute) {
