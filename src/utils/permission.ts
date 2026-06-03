@@ -4,8 +4,12 @@ export function matchPermission(userPermission: string, requiredPermission: stri
   const maxLength = Math.max(userParts.length, requiredParts.length);
 
   for (let i = 0; i < maxLength; i++) {
-    const userPart = userParts[i] ?? '*';
-    const requiredPart = requiredParts[i] ?? '*';
+    const userPart = userParts[i];
+    const requiredPart = requiredParts[i];
+
+    if (userPart === undefined || requiredPart === undefined) {
+      return false;
+    }
 
     if (userPart === '*' || requiredPart === '*') {
       continue;
