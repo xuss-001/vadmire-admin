@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IS_RELOAD_CONTENT, RELOAD_CONTENT } from '~/common';
+import { IS_RELOAD_CONTENT, RELOAD_CONTENT, LOGIN_ROUTE_NAME } from '~/common';
 
 const isReloadContent = inject<Ref<boolean>>(IS_RELOAD_CONTENT, ref(false));
 const reloadContent = inject<() => void>(RELOAD_CONTENT, () => {});
@@ -11,6 +11,7 @@ const { setLoading: setGlobalLoading } = loading;
 const route = useRoute();
 const router = useRouter();
 const routeMenuStore = useRouteMenuStore();
+const vadmireConfigStore = useVAdmireConfigStore();
 const { tabMenuKeys, vadmireTabMenu } = storeToRefs(routeMenuStore);
 
 const isDisabled = computed(() => {
@@ -44,10 +45,8 @@ const clickTabBarSetting = (key: TabBarSettingKey) => {
   if (key === 'RELOAD') {
     reloadContent();
   } else if (key === 'RELOAD_SYSTEM') {
-    setGlobalLoading(true);
-    setTimeout(() => {
-      setGlobalLoading(false);
-    }, 1000);
+    vadmireConfigStore.handleExitSystem();
+    router.replace({ name: LOGIN_ROUTE_NAME });
   } else if (key === 'CLOSE_CURRENT_TABMENU') {
     // click to delete tab menu
     // don't remove tab menu if tab menus have only one
