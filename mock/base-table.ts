@@ -4,13 +4,13 @@ import { MockMethod } from 'vite-plugin-mock';
 
 const random = Mock.Random;
 
-const TOTAL_COUNT = 86;
+const MOCK_RECORD_COUNT = 86;
 
-const generateBaseTableData = (page: number, size: number) => {
+const generateBaseTableData = (count: number) => {
   const baseTableList = [];
-  for (let i = 0; i < size; i++) {
+  for (let i = 0; i < count; i++) {
     const item = {
-      id: `${page}_${useRandomString(8)}`,
+      id: `${i}_${useRandomString(8)}`,
       name: random.cname(),
       birthday: random.date(),
       address: random.county(true),
@@ -23,13 +23,17 @@ const generateBaseTableData = (page: number, size: number) => {
   return baseTableList;
 };
 
+const allTableData = generateBaseTableData(MOCK_RECORD_COUNT);
+
 function getBaseTableData(page: number, size: number) {
+  const start = (page - 1) * size;
+  const list = allTableData.slice(start, start + size);
   return {
     statusCode: 200,
     statusText: '获取基础表格数据成功!',
     data: {
-      total: TOTAL_COUNT,
-      list: generateBaseTableData(page, size),
+      total: allTableData.length,
+      list,
     },
   };
 }

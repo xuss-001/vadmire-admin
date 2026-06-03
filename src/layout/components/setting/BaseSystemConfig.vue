@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { PAGE_TRANSITIONS } from '~/types';
+
 const {
   fixedTabBar,
   isVisibleTabBar,
@@ -11,37 +13,7 @@ const {
   pageTransition,
 } = storeToRefs(useVAdmireConfigStore());
 
-// page switch transition options
-const pageSwitchTransitionOption = [
-  {
-    label: '消退',
-    value: 'fade',
-  },
-  {
-    label: '滑动消退',
-    value: 'fade-slide',
-  },
-  {
-    label: '向下滑动消退',
-    value: 'fade-bottom',
-  },
-  {
-    label: '向上滑动消退',
-    value: 'fade-top',
-  },
-  {
-    label: '放大消退',
-    value: 'fade-scale',
-  },
-  {
-    label: '缩放消退',
-    value: 'zoom-fade',
-  },
-  {
-    label: '缩放弹出',
-    value: 'zoom-out',
-  },
-];
+const pageSwitchTransitionOption = PAGE_TRANSITIONS.map(({ label, value }) => ({ label, value }));
 
 // fixed tab bar
 const updateFixedTabBar = (value: boolean) => {
